@@ -216,10 +216,6 @@ python -m pytest
 
 The same commands are available through `make demo` and `make check`.
 
-## Acknowledgements
-
-<!-- TODO: confirm co-author credit -->
-
 ## License
 
 [MIT](LICENSE)
