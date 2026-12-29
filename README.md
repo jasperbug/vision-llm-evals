@@ -1,5 +1,9 @@
 # vision-llm-evals
 
+[![CI](https://github.com/jasperbug/vision-llm-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/jasperbug/vision-llm-evals/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 An evaluation harness for comparing image classifiers and multimodal language models. It measures both what a model recognizes and what your application would do with that answer.
 
 Two different labels can lead to the same action, and some mistakes are much worse than others. This project keeps classification separate from the decision policy, so you can see whether a new model or prompt improves the decisions your application makes.
@@ -215,6 +219,19 @@ python -m pytest
 ```
 
 The same commands are available through `make demo` and `make check`.
+
+## Project layout
+
+```text
+src/vision_llm_evals/   Core runner, providers, manifest/splitting, policy & metrics, CLI
+examples/               Sample cloud (OpenAI/Gemini) and local (HTTP/ONNX) TOML configs
+tests/                  Offline test suite (102 tests)
+Makefile                Shortcuts for lint, test, and offline demo
+```
+
+## Author
+
+Built by [Jasper Tsai](https://github.com/jasperbug) ([LinkedIn](https://www.linkedin.com/in/jasper850903)).
 
 ## License
 
