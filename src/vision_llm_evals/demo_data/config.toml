@@ -1,0 +1,30 @@
+[run]
+dataset = "manifest.json"
+policy = "policy.toml"
+split = "dev"
+bootstrap_samples = 1000
+seed = 42
+
+[retry]
+max_attempts = 3
+timeout_s = 60
+backoff_s = 0
+max_delay_s = 0
+
+[[prompts]]
+version = "v1"
+file = "prompt_v1.txt"
+
+[[prompts]]
+version = "v2"
+file = "prompt_v2.txt"
+
+[[models]]
+name = "mock-baseline"
+provider = "mock"
+error_rates = { v1 = 0.3, v2 = 0.2 }
+
+[[models]]
+name = "mock-candidate"
+provider = "mock"
+error_rates = { v1 = 0.2, v2 = 0.1 }

@@ -1,0 +1,4 @@
+Identify the main plastic material in the image.
+Look for visible resin identification marks and use only evidence that is visible in the image.
+Return one label from the allowed set and your confidence between 0 and 1.
+If the image is unclear or the material cannot be determined, return UNKNOWN.

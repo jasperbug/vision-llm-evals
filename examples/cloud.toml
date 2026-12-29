@@ -1,0 +1,40 @@
+# Replace the model names and set prices from your providers' current pricing pages.
+# The prices below are illustrative placeholders, not current vendor pricing.
+[run]
+dataset = "../src/vision_llm_evals/demo_data/manifest.json"
+policy = "../src/vision_llm_evals/demo_data/policy.toml"
+split = "dev"
+bootstrap_samples = 1000
+seed = 42
+
+[retry]
+max_attempts = 3
+timeout_s = 60
+backoff_s = 1
+max_delay_s = 30
+
+[[prompts]]
+version = "v1"
+file = "../src/vision_llm_evals/demo_data/prompt_v1.txt"
+
+[[prompts]]
+version = "v2"
+file = "../src/vision_llm_evals/demo_data/prompt_v2.txt"
+
+[[models]]
+name = "openai"
+provider = "openai"
+model = "YOUR_OPENAI_MODEL"
+input_usd_per_million = 1.0
+output_usd_per_million = 4.0
+max_input_tokens = 8000
+max_output_tokens = 1024
+
+[[models]]
+name = "gemini"
+provider = "gemini"
+model = "YOUR_GEMINI_MODEL"
+input_usd_per_million = 1.0
+output_usd_per_million = 4.0
+max_input_tokens = 8000
+max_output_tokens = 1024

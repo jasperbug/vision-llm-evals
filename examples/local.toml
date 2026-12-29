@@ -1,0 +1,28 @@
+[run]
+dataset = "../src/vision_llm_evals/demo_data/manifest.json"
+policy = "../src/vision_llm_evals/demo_data/policy.toml"
+split = "dev"
+
+[[prompts]]
+version = "v1"
+file = "../src/vision_llm_evals/demo_data/prompt_v1.txt"
+
+[[models]]
+name = "http-classifier"
+provider = "http"
+model = "local-classifier"
+url_env = "VISION_HTTP_URL"
+cost_per_request_usd = 0.0
+# Enable if the server requires a bearer token:
+# api_key_env = "VISION_HTTP_API_KEY"
+
+# Uncomment after creating models/classifier.onnx in the repository root.
+# [[models]]
+# name = "onnx-classifier"
+# provider = "onnx"
+# model_path = "../models/classifier.onnx"
+# image_size = 224
+# layout = "NCHW"
+# mean = [0.485, 0.456, 0.406]
+# std = [0.229, 0.224, 0.225]
+# output_type = "logits"

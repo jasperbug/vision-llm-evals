@@ -1,0 +1,3 @@
+Identify the main plastic material in the image.
+Return one label from the allowed set and your confidence between 0 and 1.
+If you cannot determine the material, return UNKNOWN.

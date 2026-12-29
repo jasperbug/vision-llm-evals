@@ -1,0 +1,14 @@
+min_confidence = 0.6
+review_action = "review"
+
+[labels]
+PE = "pyrolysis"
+PP = "pyrolysis"
+PS = "pyrolysis"
+PVC = "reject"
+PET = "bottle_recycling"
+UNKNOWN = "review"
+
+[[critical]]
+label = "PVC"
+action = "pyrolysis"
